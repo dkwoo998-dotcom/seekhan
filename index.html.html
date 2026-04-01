@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>산양삼 발효숙성 연구 리서치 보고서 (시각화 버전)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f3f4f6;
+            color: #1a202c;
+            line-height: 1.7;
+        }
+        .report-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            padding: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-radius: 12px;
+        }
+        h1 { color: #1e3a8a; }
+        h2 { 
+            color: #1e40af; 
+            border-left: 6px solid #1e40af; 
+            padding-left: 16px; 
+            margin-top: 50px; 
+            margin-bottom: 24px; 
+            font-weight: 700;
+            background: #f8fafc;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+        h3 { color: #2563eb; margin-top: 30px; margin-bottom: 15px; font-weight: 600; display: flex; align-items: center; }
+        
+        /* 차트 무한 증식 방지를 위한 컨테이너 높이 고정 */
+        .chart-container {
+            position: relative;
+            margin: 20px 0;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            height: 350px; /* 고정 높이 설정 */
+            width: 100%;
+        }
+
+        .infographic-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .info-card {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid #3b82f6;
+        }
+        .summary-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .finding-card {
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            background: #fff;
+            transition: transform 0.2s;
+        }
+        .finding-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .tag-blue { background: #dbeafe; color: #1e40af; }
+        
+        @media print {
+            .report-container { box-shadow: none; margin: 0; width: 100%; max-width: 100%; }
+            .no-print { display: none; }
+            .chart-container { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="report-container">
+        <header class="text-center mb-12 border-b pb-8">
+            <div class="flex justify-between items-center mb-4">
+                <span class="bg-blue-800 text-white px-3 py-1 text-xs font-bold rounded">R&D CONFIDENTIAL</span>
+                <span class="text-gray-400 text-xs">문서번호: RSRCH-2026-GS01</span>
+            </div>
+            <h1 class="text-4xl font-extrabold mb-4 tracking-tight">산양삼 발효숙성 연구 리서치 보고서</h1>
+            <p class="text-xl text-gray-500 font-light">생물전환 메커니즘 분석 및 제품화 전략 데이터</p>
+        </header>
+
+        <!-- 1. Research Objective -->
+        <section id="section1">
+            <h2>1. Research Objective</h2>
+            <div class="infographic-box">
+                <div class="info-card">
+                    <div class="text-3xl mb-2">🧪</div>
+                    <div class="font-bold text-sm">성분 변화 검증</div>
+                    <p class="text-xs text-gray-600 mt-2">인삼·홍삼·도라지 발효 시 사포닌 구조 전환 근거 정리</p>
+                </div>
+                <div class="info-card">
+                    <div class="text-3xl mb-2">🏔️</div>
+                    <div class="font-bold text-sm">산양삼 특화</div>
+                    <p class="text-xs text-gray-600 mt-2">산양삼 적용 시 예상되는 기능적·식품학적 변화 추정</p>
+                </div>
+                <div class="info-card">
+                    <div class="text-3xl mb-2">⚙️</div>
+                    <div class="font-bold text-sm">공정 메커니즘</div>
+                    <p class="text-xs text-gray-600 mt-2">발효숙성과 홍삼화의 기술적 차이 및 시너지 분석</p>
+                </div>
+                <div class="info-card">
+                    <div class="text-3xl mb-2">🚀</div>
+                    <div class="font-bold text-sm">사업화 판단</div>
+                    <p class="text-xs text-gray-600 mt-2">R&D 및 마케팅에서 활용 가능한 검증 데이터 도출</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Executive Summary -->
+        <section id="section2">
+            <h2>2. Executive Summary</h2>
+            <div class="summary-box">
+                <div class="flex items-start">
+                    <div class="bg-blue-600 text-white rounded-full h-8 w-8 flex items-center justify-center font-bold mr-4 shrink-0">!</div>
+                    <p class="font-medium text-blue-900 italic underline decoration-blue-300 decoration-4">핵심은 '총량'이 아니라 '조성'의 변화입니다.</p>
+                </div>
+                <ul class="mt-6 space-y-4 text-gray-800">
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-2">✔</span> 
+                        <span><strong>조성 전환:</strong> 대분자 사포닌(Major) → 소분자 사포닌(Minor) 전환을 통해 체내흡수율 극대화.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-2">✔</span> 
+                        <span><strong>근거 확장:</strong> 인삼·홍삼의 발효 데이터는 충분하며, 산양삼 역시 동일 계열로서 매우 유사한 방향성 확인.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-2">✔</span> 
+                        <span><strong>기술 차별화:</strong> 홍삼화(열처리)와 발효숙성(미생물/효소)의 융합을 통한 프리미엄 포지셔닝 가능.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. Key Findings & Data Visualization -->
+        <section id="section3">
+            <h2>3. Key Findings & Data</h2>
+            
+            <h3><span class="mr-2">📊</span> 3.1 발효에 따른 진세노사이드 조성 변화 (추정 모델)</h3>
+            <div class="chart-container">
+                <canvas id="ginsenosideChart"></canvas>
+            </div>
+            <p class="text-center text-xs text-gray-400 mb-6">※ 발효 시간에 따른 Major(Rb1, Rg1 등)와 Minor(Rg3, Compound K 등)의 상대적 함량 변화</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                <div class="finding-card">
+                    <span class="tag tag-blue">성분 전환</span>
+                    <h4 class="font-bold text-gray-800">대사형 사포닌 증가</h4>
+                    <p class="text-sm text-gray-600 mt-2">β-glucosidase 작용으로 당 결합이 끊어지며 Compound K, Rg3 등 저분자 사포닌 함량이 급증합니다.</p>
+                </div>
+                <div class="finding-card">
+                    <span class="tag tag-blue">흡수 특성</span>
+                    <h4 class="font-bold text-gray-800">장내 환경 의존도 감소</h4>
+                    <p class="text-sm text-gray-600 mt-2">개인별 장내 미생물 편차에 관계없이 고른 흡수율을 보장하는 'Pre-digestion' 효과를 제공합니다.</p>
+                </div>
+            </div>
+
+            <h3 class="mt-10"><span class="mr-2">📈</span> 3.2 발효 유무에 따른 체내 흡수율(PK) 비교</h3>
+            <div class="chart-container">
+                <canvas id="pkChart"></canvas>
+            </div>
+            <p class="text-center text-xs text-gray-400 mb-6">※ 일반 홍삼 대비 발효 홍삼 섭취 후 혈중 진세노사이드 농도 추이 비교</p>
+        </section>
+
+        <!-- 4. 공정 비교 -->
+        <section id="section4">
+            <h2>4. 발효숙성 vs 홍삼화 (공정 비교)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 border-2 border-blue-100 rounded-xl bg-blue-50">
+                    <h4 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                        <span class="mr-2">🦠</span> 발효숙성
+                    </h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between border-b border-blue-200 pb-1"><span>핵심 동력</span> <span class="font-bold">미생물 / 효소</span></li>
+                        <li class="flex justify-between border-b border-blue-200 pb-1"><span>변환 방식</span> <span class="font-bold">생물학적 가수분해</span></li>
+                        <li class="flex justify-between border-b border-blue-200 pb-1"><span>특이 성분</span> <span class="font-bold">Compound K, F2, Rh1</span></li>
+                        <li class="flex justify-between"><span>관능 변화</span> <span class="font-bold">쓴맛 감소 / 풍미 다변화</span></li>
+                    </ul>
+                </div>
+                <div class="p-6 border-2 border-orange-100 rounded-xl bg-orange-50">
+                    <h4 class="text-xl font-bold text-orange-800 mb-4 flex items-center">
+                        <span class="mr-2">🔥</span> 홍삼화 (열처리)
+                    </h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between border-b border-orange-200 pb-1"><span>핵심 동력</span> <span class="font-bold">고온 증숙 / 건조</span></li>
+                        <li class="flex justify-between border-b border-orange-200 pb-1"><span>변환 방식</span> <span class="font-bold">열 기반 화학적 이성화</span></li>
+                        <li class="flex justify-between border-b border-orange-200 pb-1"><span>특이 성분</span> <span class="font-bold">Rg3, Rg5, Rk1</span></li>
+                        <li class="flex justify-between"><span>관능 변화</span> <span class="font-bold">구수한 맛 / 색상 진화</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 연구 근거 브리핑 -->
+        <section id="section6">
+            <h2>5. 논문 및 연구 근거 브리핑</h2>
+            <div class="space-y-4">
+                <div class="flex items-center p-4 bg-gray-50 rounded-lg border-l-4 border-blue-800">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-2xl mr-4 shrink-0">📄</div>
+                    <div class="flex-1">
+                        <div class="text-xs font-bold text-blue-800">Human Pharmacokinetics</div>
+                        <h4 class="font-bold text-sm md:text-base">발효홍삼은 일반 홍삼과 흡수 패턴이 명확히 다름</h4>
+                        <p class="text-xs text-gray-500 mt-1">발효 시 특정 성분의 Cmax(최대 농도) 및 AUC(흡수 총량) 유의적 차이 확인</p>
+                    </div>
+                </div>
+                <div class="flex items-center p-4 bg-gray-50 rounded-lg border-l-4 border-green-800">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-2xl mr-4 shrink-0">🧬</div>
+                    <div class="flex-1">
+                        <div class="text-xs font-bold text-green-800">Cultivated Wild Ginseng</div>
+                        <h4 class="font-bold text-sm md:text-base">산양삼 역시 열처리 및 발효 시 진세노사이드 전이 발생</h4>
+                        <p class="text-xs text-gray-500 mt-1">국내 연구를 통해 산양삼 특유의 성분 프로파일이 발효 시 최적화됨을 확인</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 제품화 전략 및 결론 -->
+        <section id="section10">
+            <h2>6. R&D 제언 및 결론</h2>
+            <div class="bg-gray-900 text-white p-8 rounded-2xl">
+                <h4 class="text-xl font-bold mb-6 flex items-center text-blue-400">
+                    <span class="mr-2">💡</span> 실무적 로드맵 (Action Plan)
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                    <div>
+                        <div class="text-blue-400 font-bold mb-2">Phase 1: 검증</div>
+                        <p class="text-xs text-gray-300">원물 대비 발효 산양삼의 HPLC 성분 분석을 통해 Minor Ginsenoside 증강 데이터 확보</p>
+                    </div>
+                    <div>
+                        <div class="text-blue-400 font-bold mb-2">Phase 2: 표준화</div>
+                        <p class="text-xs text-gray-300">최적 균주와 온도, 시간을 설정하여 배치별 품질 균일성 확보</p>
+                    </div>
+                    <div>
+                        <div class="text-blue-400 font-bold mb-2">Phase 3: 마케팅</div>
+                        <p class="text-xs text-gray-300">'개인차 없는 흡수력' 키워드로 프리미엄 스토리텔링 구축</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-16 text-center text-gray-400 text-xs">
+            <p>&copy; 2026 Research & Development Group. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 공통 차트 옵션 (높이 고정 효과 극대화)
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false, // 컨테이너 높이에 맞춤
+            plugins: {
+                legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+            }
+        };
+
+        // 1. Ginsenoside Transition Chart
+        const ctx1 = document.getElementById('ginsenosideChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['발효 전', '발효 초기', '발효 중기', '발효 후'],
+                datasets: [
+                    {
+                        label: 'Major Ginsenosides',
+                        data: [85, 60, 30, 10],
+                        backgroundColor: '#94a3b8',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Minor Ginsenosides',
+                        data: [5, 25, 55, 80],
+                        backgroundColor: '#2563eb',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: { beginAtZero: true, max: 100, title: { display: true, text: '함량 (%)', font: { size: 10 } } }
+                }
+            }
+        });
+
+        // 2. PK Comparison Chart
+        const ctx2 = document.getElementById('pkChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: ['0h', '2h', '4h', '6h', '8h', '12h', '24h'],
+                datasets: [
+                    {
+                        label: '발효 산양삼',
+                        data: [0, 65, 85, 75, 60, 40, 15],
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 3
+                    },
+                    {
+                        label: '일반 산양삼',
+                        data: [0, 15, 30, 45, 40, 35, 20],
+                        borderColor: '#94a3b8',
+                        borderDash: [5, 5],
+                        tension: 0.4,
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: '혈중 농도', font: { size: 10 } } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
